@@ -1,0 +1,147 @@
+/* css/admin.css */
+
+/* Header */
+.header-title { display: flex; align-items: center; gap: .6rem; }
+.header-title .badge {
+  background: rgba(79,124,255,.18);
+  color: var(--text);
+  border: 1px solid var(--card-border);
+  padding: .2rem .5rem;
+  border-radius: 999px;
+  font-size: .8rem;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: .5rem 0 1rem;
+}
+.toolbar .right { display: flex; gap: .6rem; }
+
+/* Cards grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(240px, 1fr));
+  gap: 1rem;
+}
+@media (max-width: 980px) {
+  .cards-grid { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+}
+@media (max-width: 640px) {
+  .cards-grid { grid-template-columns: 1fr; }
+}
+
+/* Product card */
+.product-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  transition: transform .08s ease, box-shadow .2s ease;
+}
+.product-card:hover { transform: translateY(-2px); }
+.product-card h4 { margin: 0; }
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.product-actions { display: flex; gap: .5rem; margin-top: .4rem; }
+.price-chip {
+  background: rgba(94,212,138,.14);
+  color: #bbffd8;
+  border: 1px solid rgba(94,212,138,.35);
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .9rem;
+}
+
+/* Add product form */
+.add-card .grid { grid-template-columns: 2fr 3fr 1fr 1fr; }
+@media (max-width: 860px) { .add-card .grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .add-card .grid { grid-template-columns: 1fr; } }
+
+/* Empty state */
+.empty {
+  border: 1px dashed var(--card-border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Toasts */
+.toast { padding: .75rem 1rem; border-radius: 10px; margin: .6rem 0; }
+.toast.ok {
+  background: rgba(94,212,138,.12);
+  border: 1px solid rgba(94,212,138,.35);
+  color: #c7ffdf;
+}
+.toast.err {
+  background: rgba(255,93,108,.12);
+  border: 1px solid rgba(255,93,108,.40);
+  color: #ffc3c9;
+}
+
+/* Pagination spacing tweak for this page */
+.pagination { margin-top: 16px; }
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+.modal {
+  width: 100%;
+  max-width: 640px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1rem .5rem;
+  border-bottom: 1px solid var(--card-border);
+}
+.modal-body { padding: 1rem; }
+.modal-actions {
+  display: flex;
+  gap: .6rem;
+  justify-content: flex-end;
+  padding: 0 1rem 1rem;
+}
+.close-x {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Form rows inside modal */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .8rem;
+}
+@media (max-width: 680px) { .form-row { grid-template-columns: 1fr; } }
