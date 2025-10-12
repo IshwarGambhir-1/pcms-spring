@@ -4,64 +4,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login | Product Catalog</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Product Catalog</title>
 
-<link rel="stylesheet"
-	href="${pageContext.request.contextPath}/resources/css/style.css?v=20251005.1">
-<link rel="stylesheet"
-	href="${pageContext.request.contextPath}/resources/css/mainstyle.css?v=20251005.1">
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Optional: Custom CSS -->
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/modernstyle.css?v=20251010.1">
 </head>
-<body>
-	<header class="nav" role="banner">
-		<div class="brand">
-			<a href="${pageContext.request.contextPath}/" class="logo"
-				aria-hidden="true"></a>
-			<div>
-				<a href="${pageContext.request.contextPath}/">Product Catalog</a>
-			</div>
-		</div>
-	</header>
+<body class="bg-light">
 
-	<main class="hero" role="main" aria-labelledby="signin-heading">
-		<section class="hero-card">
-			<div class="card small">
-				<h2 id="signin-heading">Sign in</h2>
+  <!-- Header -->
+  <nav class="navbar navbar-light bg-white shadow-sm mb-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-warning" href="${pageContext.request.contextPath}/">Product Catalog</a>
+    </div>
+  </nav>
 
-				<form action="${pageContext.request.contextPath}/login"
-					method="post">
-					<label for="email">Email</label> <input id="email" name="email"
-						required autocomplete="email" /> <label for="password">Password</label>
-					<input id="password" name="password" type="password" required
-						autocomplete="current-password" />
+  <!-- Login Form -->
+  <main class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h2 class="mb-4 text-center text-warning">Sign in</h2>
 
-					<button type="submit">Login</button>
-				</form>
+            <form action="${pageContext.request.contextPath}/login" method="post">
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input id="email" name="email" type="email" class="form-control" required autocomplete="email">
+              </div>
 
+              <div class="mb-3">
+                <label for="password" class="form-label">Password</label>
+                <input id="password" name="password" type="password" class="form-control" required autocomplete="current-password">
+              </div>
 
-				<p class="muted">
-					New here? <a href="${pageContext.request.contextPath}/register">Create
-						an account</a>
-				</p>
+              <button type="submit" class="btn btn-warning w-100">Login</button>
+            </form>
 
-				<c:if test="${not empty param.msg}">
-					<p class="toast ok">${fn:escapeXml(param.msg)}</p>
-				</c:if>
+            <p class="mt-3 text-center text-muted">
+              New here? <a href="${pageContext.request.contextPath}/register" class="text-warning fw-semibold">Create an account</a>
+            </p>
 
-				<c:if test="${not empty param.error}">
-					<p class="toast err">${fn:escapeXml(param.error)}</p>
-				</c:if>
+            <c:if test="${not empty param.msg}">
+              <div class="alert alert-success mt-3" role="alert">
+                ${fn:escapeXml(param.msg)}
+              </div>
+            </c:if>
 
-			</div>
-		</section>
-	</main>
+            <c:if test="${not empty param.error}">
+              <div class="alert alert-danger mt-3" role="alert">
+                ${fn:escapeXml(param.error)}
+              </div>
+            </c:if>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
 
-	<footer class="foot" role="contentinfo">
-		<span>© <%= java.time.Year.now().getValue() %> Product Catalog
-		</span>
-	</footer>
+  <!-- Footer -->
+  <footer class="bg-white border-top py-3 text-center text-muted mt-5">
+    <span>© <%= java.time.Year.now().getValue() %> Product Catalog</span>
+  </footer>
 
-	<script>try{document.getElementById('username')?.focus();}catch(e){}</script>
+  <script>
+    try {
+      document.getElementById('email')?.focus();
+    } catch (e) {}
+  </script>
 </body>
 </html>
